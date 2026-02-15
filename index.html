@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Creative Art Director · MRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff;
+    --purple: #7d68f6;
+    --purple-light: #9b8ff8;
+    --text: #1a1a1a;
+    --text-dim: rgba(0,0,0,0.65);
+    --text-muted: rgba(0,0,0,0.35);
+    --border: rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1400vh; }
+
+#webgl {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.cursor {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--purple);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.cursor.hover {
+    width: 64px;
+    height: 64px;
+    background: rgba(125, 104, 246, 0.06);
+    border-color: var(--purple-light);
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--purple);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--purple);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(125,104,246,0.15);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--purple);
+    animation: loaderFill 1.8s ease-in-out forwards;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes loaderFill { to { width: 100%; } }
+
+.tech-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-color: rgba(125,104,246,0.25);
+    border-style: solid;
+}
+
+.corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.scan-line {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(125,104,246,0.08), transparent);
+    animation: scanMove 6s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 20px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: calc(100% - 20px); opacity: 0; }
+}
+
+#sparkle-container {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.data-sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--purple);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.08s;
+}
+
+.data-sparkle.on {
+    opacity: 1;
+    box-shadow: 0 0 6px 3px rgba(125,104,246,0.4), 0 0 20px 10px rgba(125,104,246,0.1);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo svg {
+    height: 32px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+}
+
+.nav-links a:hover { color: var(--purple); }
+
+.zone {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zone-hero {
+    bottom: 14vh;
+    left: 6vw;
+    max-width: 600px;
+    transform: translateY(40px);
+}
+
+.zone-hero.active { transform: translateY(0); }
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-label::before {
+    content: '';
+    width: 36px;
+    height: 1.5px;
+    background: var(--purple);
+}
+
+.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+}
+
+.hero-name .outline {
+    -webkit-text-stroke: 1.5px var(--purple);
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-role strong {
+    color: #000;
+    font-weight: 600;
+}
+
+.zone-side {
+    top: 50%;
+    max-width: 540px;
+    transform: translateY(-50%);
+}
+
+.zone-side.left {
+    left: 6vw;
+    transform: translateY(-50%) translateX(-60px);
+}
+
+.zone-side.left.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-side.right {
+    right: 6vw;
+    text-align: right;
+    transform: translateY(-50%) translateX(60px);
+}
+
+.zone-side.right.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zone-side.right .zone-label { justify-content: flex-end; }
+
+.zone-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+}
+
+.zone-label.purple { color: var(--purple); }
+.zone-label.purple::before { background: var(--purple); }
+.zone-label.light { color: var(--purple-light); }
+.zone-label.light::before { background: var(--purple-light); }
+.zone-label.grad {
+    background: linear-gradient(90deg, var(--purple), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.zone-label.grad::before { background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+
+.zone-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+
+.zone-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.zone-text .hl { color: #000; font-weight: 600; }
+
+.zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.zone-side.right .zone-tags { justify-content: flex-end; }
+
+.tag {
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.3s;
+}
+
+.tag:hover { border-color: var(--purple); color: var(--purple); }
+.tag.purple { border-color: rgba(125,104,246,0.25); color: var(--purple); }
+.tag.light { border-color: rgba(155,143,248,0.25); color: var(--purple-light); }
+
+.zone-period {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.zone-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(40px);
+    text-align: center;
+    max-width: 560px;
+}
+
+.zone-cta.active {
+    transform: translate(-50%, -50%) translateY(0);
+}
+
+.cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.cta-title .grad {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+
+.btn {
+    padding: 15px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+    cursor: none;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(125, 104, 246, 0.25);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: var(--purple); color: var(--purple); }
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--purple);
+    z-index: 101;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.zone-marker {
+    position: fixed;
+    right: 48px;
+    bottom: 48px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+.zone-marker .num {
+    color: var(--purple);
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.scroll-hint {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-hint.hidden { opacity: 0; }
+
+.scroll-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--purple), transparent);
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 85vw; }
+    .zone-side.left { left: 5vw; }
+    .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .corner { width: 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text">MRM</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="tech-frame">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="scan-line"></div>
+</div>
+
+<div id="sparkle-container"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-logo"><svg id="mrm-logo" viewBox="0 0 72 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- M -->
+        <path fill="#7d68f6" d="M0 0H4.2148L12.1667 15.1176L20.1236 0H24.1692V24H20.3624V6.89198L13.3361 20.0887H10.7983L3.80676 6.89198V24H0V0Z"/>
+        <!-- R -->
+        <path fill="#7d68f6" d="M27.0908 0H36.7247C42.0392 0 45.2588 2.84636 45.2588 7.57869C45.2588 11.3506 43.2036 13.8885 39.7402 14.7443L46.254 24H41.6262L35.3164 15.0529H30.9623V24H27.0908V0ZM36.7595 11.6243C39.775 11.6243 41.3873 10.1862 41.3873 7.57869C41.3873 4.97118 39.775 3.5679 36.7595 3.5679H30.9672V11.6243H36.7595Z"/>
+        <!-- M -->
+        <path fill="#7d68f6" d="M48 0H52.2148L60.1667 15.1176L68.1236 0H72.1692V24H68.3624V6.89198L61.3361 20.0887H58.7983L51.8068 6.89198V24H48V0Z"/>
+    </svg></div>
+    <div class="nav-links">
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(5);return false;">Experience</a>
+        <a href="#" onclick="scrollToZone(10);return false;">Contact</a>
+    </div>
+</nav>
+
+<!-- Zone 0: Hero -->
+<div class="zone zone-hero active" data-zone="0">
+    <div class="hero-label">Creative Art Director · Madrid</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LÖNNQVIST</span></h1>
+    <p class="hero-role">10+ years of <strong>art direction, creative strategy, and visual craft</strong> across global brands and agencies. From leading campaign concepts across 40+ markets to mentoring creative teams — built for the strategic thinking and impeccable visual execution MRM demands.</p>
+</div>
+
+<!-- Zone 1: GLS Group -->
+<div class="zone zone-side left" data-zone="1">
+    <div class="zone-label purple">Current Role</div>
+    <div class="zone-period">2024 — Present</div>
+    <h2 class="zone-title">GLS Group</h2>
+    <p class="zone-text">Group Graphic Designer — <span class="hl">creative direction and campaign design across 40+ countries</span>. Developing visual strategies, directing brand campaigns from concept to execution, and ensuring creative consistency at a global scale. The kind of strategic, multi-market creative leadership MRM's global accounts demand.</p>
+    <div class="zone-tags">
+        <span class="tag purple">40+ Countries</span>
+        <span class="tag purple">Global Campaigns</span>
+        <span class="tag">Creative Direction</span>
+        <span class="tag">Brand Systems</span>
+    </div>
+</div>
+
+<!-- Zone 2: DHL -->
+<div class="zone zone-side right" data-zone="2">
+    <div class="zone-label light">Freelance</div>
+    <div class="zone-period">Feb 2024 — Aug 2024</div>
+    <h2 class="zone-title">DHL Campaign<br>Direction</h2>
+    <p class="zone-text">Senior Graphic Designer for an agency — art directing campaign creative across <span class="hl">12+ markets and 26 locations</span>. Concept development, visual storytelling, and production supervision from ideation to final delivery. Launch campaign hit <span class="hl">20% of targeted leads</span> in month one. Data-informed creative that delivers results.</p>
+    <div class="zone-tags">
+        <span class="tag light">12+ Markets</span>
+        <span class="tag light">Campaign Art Direction</span>
+        <span class="tag">Results-Driven</span>
+    </div>
+</div>
+
+<!-- Zone 3: Rituals -->
+<div class="zone zone-side left" data-zone="3">
+    <div class="zone-label purple">Full-time</div>
+    <div class="zone-period">Sep 2022 — Feb 2024</div>
+    <h2 class="zone-title">Rituals</h2>
+    <p class="zone-text">Lead Designer — <span class="hl">leading creative on key campaigns for a premium global brand</span>. Seasonal campaigns from Hammam to Legend of the Dragon across digital, retail, and packaging. Driving visual systems and campaign delivery — the kind of refined creative leadership that builds enduring relationships between brands and people.</p>
+    <div class="zone-tags">
+        <span class="tag purple">Premium Brand</span>
+        <span class="tag purple">Lead Designer</span>
+        <span class="tag">Visual Craft</span>
+        <span class="tag">Multi-channel</span>
+    </div>
+</div>
+
+<!-- Zone 4: HelloFresh -->
+<div class="zone zone-side right" data-zone="4">
+    <div class="zone-label light">Contract</div>
+    <div class="zone-period">Apr 2022 — Sep 2022</div>
+    <h2 class="zone-title">HelloFresh</h2>
+    <p class="zone-text">Creative / DTP — <span class="hl">led a team of three</span> across Benelux and France. Mentoring junior creatives, directing visual output, and managing multiple projects simultaneously. B2C startup velocity with the collaborative, cross-functional approach that makes agency teams thrive.</p>
+    <div class="zone-tags">
+        <span class="tag light">Team Leadership</span>
+        <span class="tag light">B2C Creative</span>
+        <span class="tag">Mentoring</span>
+    </div>
+</div>
+
+<!-- Zone 5: IKEA -->
+<div class="zone zone-side left" data-zone="5">
+    <div class="zone-label purple">In-house</div>
+    <div class="zone-period">Oct 2019 — Sep 2020</div>
+    <h2 class="zone-title">IKEA Group</h2>
+    <p class="zone-text">Graphic Artist in-house — campaign art direction and creative execution within IKEA's internal team. Led the <span class="hl">Luonnollisesti arvokasta</span> sustainability campaign including photography direction. Translating brand purpose into visual storytelling that moves people — the creative craft at the heart of relationship marketing.</p>
+    <div class="zone-tags">
+        <span class="tag purple">In-house</span>
+        <span class="tag purple">Photography Direction</span>
+        <span class="tag">Visual Storytelling</span>
+    </div>
+</div>
+
+<!-- Zone 6: Valve -->
+<div class="zone zone-side right" data-zone="6">
+    <div class="zone-label light">Freelance</div>
+    <div class="zone-period">Mar 2019 — Sep 2019</div>
+    <h2 class="zone-title">Valve Helsinki</h2>
+    <p class="zone-text"><span class="hl">Art Director</span> — creative direction, concept development, and visual strategy at a Helsinki agency. Leading creative from brief to execution, presenting ideas to clients, and guiding teams through production. The exact role and responsibilities this MRM position demands.</p>
+    <div class="zone-tags">
+        <span class="tag light">Art Direction</span>
+        <span class="tag light">Client Presentations</span>
+        <span class="tag">Agency</span>
+        <span class="tag">Concept Development</span>
+    </div>
+</div>
+
+<!-- Zone 7: Helsinki Agencies -->
+<div class="zone zone-side left" data-zone="7">
+    <div class="zone-label grad">Agency Foundation</div>
+    <div class="zone-period">2013 — 2019</div>
+    <h2 class="zone-title">Helsinki<br>Agencies</h2>
+    <p class="zone-text">Five years across <span class="hl">Planex, Pixmill, Cocomms, Lönnberg, and Multiprint</span>. Brand identities, campaign concepts, advertising systems. Deep agency roots — understanding how to <span class="hl">balance creative ambition with deadlines, client needs, and production realities</span>. The foundation of every great art director.</p>
+    <div class="zone-tags">
+        <span class="tag purple">Brand Identity</span>
+        <span class="tag light">Advertising</span>
+        <span class="tag">Campaigns</span>
+        <span class="tag">Agency Life</span>
+    </div>
+</div>
+
+<!-- Zone 8: Capabilities -->
+<div class="zone zone-side right" data-zone="8">
+    <div class="zone-label purple">Craft + Vision</div>
+    <h2 class="zone-title">What I<br>Bring</h2>
+    <p class="zone-text"><span class="hl">Exceptional visual craft</span> with strategic thinking — conceptualization from brief to execution. Advanced <span class="hl">Adobe Creative Suite</span>, Figma, motion graphics, and digital design. Strong presentation skills, fluent English, and the ability to articulate creative rationale to clients and stakeholders. AI-enhanced creative workflows for faster iteration.</p>
+    <div class="zone-tags">
+        <span class="tag purple">Visual Craft</span>
+        <span class="tag light">Strategic Thinking</span>
+        <span class="tag purple">Adobe CC</span>
+        <span class="tag light">Figma</span>
+        <span class="tag">Motion</span>
+        <span class="tag">Presentations</span>
+    </div>
+</div>
+
+<!-- Zone 9: Why MRM -->
+<div class="zone zone-side left" data-zone="9">
+    <div class="zone-label grad">Why MRM</div>
+    <h2 class="zone-title">Every Relationship<br>Counts</h2>
+    <p class="zone-text">MRM builds enduring relationships between brands and people — and that demands creative leadership with both strategic depth and visual precision. A decade of <span class="hl">art directing global campaigns, leading creative teams, and crafting brand stories across 40+ markets</span>. I bring the conceptual firepower and hands-on craft to elevate MRM's creative output for global brands in Madrid.</p>
+</div>
+
+<!-- Zone 10: CTA -->
+<div class="zone zone-cta" data-zone="10">
+    <h2 class="cta-title">Let's Create<br><span class="grad">What Matters</span></h2>
+    <p class="cta-text">Ready to bring art direction expertise, global campaign experience, and a decade of visual craft to MRM's creative team in Madrid.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</div>
+
+<div class="zone-marker"><span class="num">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+
+<div id="scroll-spacer"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursorEl = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursorEl.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursorEl.classList.remove('hover'));
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const sparkleContainer = document.getElementById('sparkle-container');
+const sparkleEls = [];
+for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'data-sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    sparkleContainer.appendChild(s);
+    sparkleEls.push(s);
+}
+setInterval(() => {
+    const count = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < count; i++) {
+        const s = sparkleEls[Math.floor(Math.random() * sparkleEls.length)];
+        s.classList.add('on');
+        setTimeout(() => s.classList.remove('on'), 60 + Math.random() * 100);
+    }
+}, 300 + Math.random() * 500);
+
+// ── THREE.JS ──
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xffffff);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xffffff, 0.008);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 18);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(innerWidth, innerHeight),
+    0.15, 0.2, 0.9
+);
+composer.addPass(bloomPass);
+
+// ── ENVIRONMENT MAP ──
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envGeo = new THREE.IcosahedronGeometry(100, 4);
+const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: {},
+    vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vWorldPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `,
+    fragmentShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vec3 dir = normalize(vWorldPos);
+            float t = dir.y * 0.5 + 0.5;
+            vec3 col = mix(vec3(0.88, 0.85, 0.95), vec3(1.0, 1.0, 1.0), t);
+            float s1 = smoothstep(0.85, 1.0, dot(dir, normalize(vec3(1.0, 0.8, -0.5))));
+            float s2 = smoothstep(0.88, 1.0, dot(dir, normalize(vec3(-0.8, 0.3, 0.7))));
+            float s3 = smoothstep(0.9, 1.0, dot(dir, normalize(vec3(0.2, -0.9, 0.3))));
+            col += vec3(0.49, 0.41, 0.96) * s1 * 0.15;
+            col += vec3(0.61, 0.56, 0.97) * s2 * 0.1;
+            col += vec3(1.0, 1.0, 1.0) * s3 * 0.2;
+            gl_FragColor = vec4(col, 1.0);
+        }
+    `
+});
+envScene.add(new THREE.Mesh(envGeo, envMat));
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// ── MRM LOGO (3D EXTRUDED) ──
+const svgLoader = new SVGLoader();
+const mrmSvg = document.getElementById('mrm-logo').outerHTML;
+const svgData = svgLoader.parse(mrmSvg);
+
+const extrudeSettings = {
+    depth: 10,
+    bevelEnabled: true,
+    bevelThickness: 1.0,
+    bevelSize: 0.6,
+    bevelSegments: 3,
+    curveSegments: 8,
+};
+
+const logoMat = new THREE.MeshPhysicalMaterial({
+    color: 0x7d68f6,
+    emissive: 0x2a1a66,
+    emissiveIntensity: 0.15,
+    metalness: 0.3,
+    roughness: 0.25,
+    envMap: envMap,
+    envMapIntensity: 0.8,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    side: THREE.DoubleSide,
+});
+
+const logoInner = new THREE.Group();
+svgData.paths.forEach(path => {
+    SVGLoader.createShapes(path).forEach(shape => {
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.computeVertexNormals();
+        logoInner.add(new THREE.Mesh(geo, logoMat));
+    });
+});
+
+const logoBox = new THREE.Box3().setFromObject(logoInner);
+const logoCenter = logoBox.getCenter(new THREE.Vector3());
+const logoSize = logoBox.getSize(new THREE.Vector3());
+logoInner.position.set(-logoCenter.x, -logoCenter.y, -logoCenter.z);
+
+const logoMesh = new THREE.Group();
+logoMesh.add(logoInner);
+const sc = 12 / Math.max(logoSize.x, logoSize.y);
+logoMesh.scale.set(sc, -sc, sc);
+scene.add(logoMesh);
+
+// ── FLOATING PARTICLES ──
+const particleCount = 150;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pBasePos = [];
+
+for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 6 + Math.random() * 18;
+    pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i*3+2] = r * Math.cos(phi);
+    pBasePos.push({ x: pPos[i*3], y: pPos[i*3+1], z: pPos[i*3+2] });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+const pCanvas = document.createElement('canvas');
+pCanvas.width = 32; pCanvas.height = 32;
+const pCtx = pCanvas.getContext('2d');
+const pGrad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+pGrad.addColorStop(0, 'rgba(255,255,255,1)');
+pGrad.addColorStop(0.4, 'rgba(255,255,255,0.4)');
+pGrad.addColorStop(1, 'rgba(255,255,255,0)');
+pCtx.fillStyle = pGrad;
+pCtx.fillRect(0, 0, 32, 32);
+
+const pMat = new THREE.PointsMaterial({
+    size: 0.1, map: new THREE.CanvasTexture(pCanvas), color: 0x7d68f6,
+    transparent: true, opacity: 0.3,
+    blending: THREE.NormalBlending, depthWrite: false, sizeAttenuation: true
+});
+scene.add(new THREE.Points(pGeo, pMat));
+
+// ── GRID FLOOR ──
+const gridHelper = new THREE.GridHelper(60, 40, 0xe8e4f4, 0xf4f2fa);
+gridHelper.position.y = -8;
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.5;
+scene.add(gridHelper);
+
+// ── LIGHTING ──
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(8, 15, 10);
+scene.add(keyLight);
+
+const purpleLight = new THREE.PointLight(0x7d68f6, 1.0, 40);
+purpleLight.position.set(-8, 5, 8);
+scene.add(purpleLight);
+
+const accentLight = new THREE.PointLight(0x9b8ff8, 0.6, 40);
+accentLight.position.set(8, -5, -6);
+scene.add(accentLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(-5, -3, -10);
+scene.add(rimLight);
+
+const flashLight = new THREE.PointLight(0xffffff, 0, 50);
+flashLight.position.set(0, 8, 12);
+scene.add(flashLight);
+
+// ── SCROLL ──
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - innerHeight;
+
+const zones = document.querySelectorAll('.zone');
+const zoneLabel = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+
+const zoneNames = ['START', 'GLS GROUP', 'DHL', 'RITUALS', 'HELLOFRESH', 'IKEA', 'VALVE', 'HELSINKI', 'CRAFT', 'WHY MRM', 'CONNECT'];
+const zoneThresholds = [0, 0.07, 0.15, 0.24, 0.33, 0.42, 0.51, 0.60, 0.69, 0.79, 0.90];
+
+let currentZone = 0;
+
+window.addEventListener('scroll', () => {
+    targetScroll = scrollY / scrollHeight;
+}, { passive: true });
+
+window.scrollToZone = function(index) {
+    window.scrollTo({ top: zoneThresholds[index] * scrollHeight, behavior: 'smooth' });
+};
+
+// ── ANIMATION ──
+let prevTime = performance.now() / 1000;
+let elapsed = 0;
+let flashCooldown = 0;
+
+function animate() {
+    requestAnimationFrame(animate);
+    const now = performance.now() / 1000;
+    const dt = now - prevTime;
+    prevTime = now;
+    elapsed += dt;
+    const time = elapsed;
+
+    scroll += (targetScroll - scroll) * 0.06;
+
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursorEl.style.left = cursorX + 'px';
+        cursorEl.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    }
+
+    progressBar.style.width = (scroll * 100) + '%';
+
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) {
+        if (scroll >= zoneThresholds[i] - 0.03) { newZone = i; break; }
+    }
+    if (newZone !== currentZone) {
+        currentZone = newZone;
+        zoneLabel.textContent = zoneNames[currentZone];
+    }
+    zones.forEach((zone, i) => zone.classList.toggle('active', i === currentZone));
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+
+    // Logo rotation + float
+    logoMesh.rotation.y = time * 0.12 + scroll * Math.PI * 2;
+    logoMesh.rotation.x = Math.sin(time * 0.1) * 0.06 + scroll * 0.3;
+    logoMesh.rotation.z = Math.cos(time * 0.07) * 0.03;
+    logoMesh.position.y = Math.sin(time * 0.35) * 0.2;
+    logoMesh.position.x = Math.sin(time * 0.12) * 0.15;
+
+    logoMat.emissiveIntensity = 0.15 + Math.sin(time * 0.8) * 0.05;
+
+    gridHelper.position.z = scroll * -10;
+
+    const pArr = pGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        const idx = i*3, bp = pBasePos[i];
+        pArr[idx] = bp.x + Math.sin(time*0.2+i*0.5)*0.5;
+        pArr[idx+1] = bp.y + Math.cos(time*0.15+i*0.3)*0.4;
+        pArr[idx+2] = bp.z + Math.sin(time*0.1+i*0.2)*0.3;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    flashCooldown -= dt;
+    if (flashCooldown <= 0 && Math.random() < 0.02) {
+        flashLight.intensity = 1.5 + Math.random() * 1;
+        const angle = Math.random() * Math.PI * 2;
+        flashLight.position.set(Math.cos(angle)*12, 5+Math.random()*6, Math.sin(angle)*12);
+        flashCooldown = 0.4 + Math.random() * 0.8;
+    }
+    flashLight.intensity *= 0.9;
+
+    purpleLight.intensity = 1.0 + Math.sin(time * 0.5) * 0.2;
+    accentLight.intensity = 0.6 + Math.cos(time * 0.4) * 0.1;
+
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+
+    const camAngle = scroll * Math.PI * 4;
+    const camRadius = 14 + Math.sin(scroll * Math.PI * 3) * 4;
+    const camHeight = Math.sin(scroll * Math.PI * 2.5) * 6
+                    + Math.cos(scroll * Math.PI * 4) * 3;
+
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.5;
+    camera.position.y = camHeight + my * 1.0;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+
+    const lookOffX = Math.sin(scroll * Math.PI * 3) * 5;
+    const lookOffY = Math.cos(scroll * Math.PI * 2) * 3;
+    camera.lookAt(
+        logoMesh.position.x + lookOffX,
+        logoMesh.position.y + lookOffY,
+        logoMesh.position.z
+    );
+    camera.rotateZ(Math.sin(scroll * Math.PI * 2.5) * 0.04);
+
+    composer.render();
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
